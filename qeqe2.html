@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Qeqe Bank — African Payment Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --ink: #0A0F1E;
+            --ink2: #141B2D;
+            --ink3: #1E2940;
+            --blue: #2563EB;
+            --blue-l: #3B82F6;
+            --silver: #94A3B8;
+            --silv-l: #CBD5E1;
+            --white: #F0F4FF;
+            --green: #10B981;
+            --red: #EF4444;
+            --gold: #F59E0B;
+            --purple: #8B5CF6;
+            --r: 16px;
+            --r-sm: 10px;
+            --nav-h: 64px;
+            --top-h: 58px;
+            --fd: 'Poppins', sans-serif;
+            --fb: 'Poppins', sans-serif;
+            --fm: 'Poppins', monospace;
+            --ease: 0.22s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--ink);
+            color: var(--white);
+            font-family: var(--fb);
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font-family: var(--fb); cursor: pointer; border: none; }
+        input, select { font-family: var(--fb); }
+
+        /* SPLASH SCREEN */
+        #splash-screen {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, #1A50E0, #2563EB);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInSplash 0.8s ease-out;
+        }
+
+        @keyframes fadeInSplash {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .splash-logo-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .splash-logo-img {
+            width: 100px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: splashBounce 0.8s cubic-bezier(0.34,1.56,0.64,1);
+        }
+
+        @keyframes splashBounce {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .splash-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--white);
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeUp 0.6s ease-out 0.3s both;
+        }
+
+        .splash-tagline {
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            margin-top: 8px;
+            text-align: center;
+            animation: fadeUp 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #splash-screen.fade-out {
+            animation: splashOut 0.5s ease-in forwards;
+        }
+
+        @keyframes splashOut {
+            from { opacity: 1; }
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        /* APP SHELL */
+        #app {
+            display: none;
+            flex-direction: column;
+            min-height: 100%;
+            min-height: 100dvh;
+        }
+
+        #app.show { display: flex; }
+
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--ink);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            height: var(--top-h);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--white);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .header-greeting { flex: 1; min-width: 0; }
+        .header-greeting h1 { font-size: 15px; font-weight: 700; color: var(--white); }
+        .header-greeting p { font-size: 11px; color: var(--silver); margin-top: 2px; }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .hdr-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.07);
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--ease);
+            font-size: 16px;
+        }
+
+        .hdr-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+        }
+
+        .page-body {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 16px calc(var(--nav-h) + 16px);
+            scroll-behavior: smooth;
+        }
+
+        .page-body::-webkit-scrollbar { width: 4px; }
+        .page-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            background: var(--ink2);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 8px;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+        }
+
+        .bnav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-width: 48px;
+            height: 100%;
+            background: none;
+            color: var(--silver);
+            transition: var(--ease);
+            padding: 8px 4px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .bnav-btn span { font-size: 10px; font-weight: 500; }
+        .bnav-btn.active { color: var(--blue-l); }
+        .bnav-btn:hover { color: var(--white); }
+
+        .bnav-center {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 22px rgba(37,99,235,0.45);
+            transition: var(--ease);
+            flex-shrink: 0;
+            font-size: 24px;
+        }
+
+        .bnav-center:hover { background: var(--blue-l); transform: scale(1.07); }
+
+        /* SECTIONS & CARDS */
+        .section { margin-bottom: 20px; }
+
+        .card {
+            background: var(--ink2);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: var(--r);
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top left, rgba(37,99,235,0.04), transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: var(--silver);
+            letter-spacing: 0.5px;
+        }
+
+        .section-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        /* BALANCE CARD */
+        .balance-card {
+            background: linear-gradient(145deg, #1A2E5A, #0F1E3D);
+            border: 1px solid rgba(37,99,235,0.3);
+            border-radius: var(--r);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(37,99,235,0.22), transparent 70%);
+            pointer-events: none;
+        }
+
+        .bal-label {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(148,163,184,0.7);
+            margin-bottom: 10px;
+        }
+
+        .bal-amount {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .bal-sym { font-size: 24px; opacity: 0.7; }
+
+        .bal-meta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .bm-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bm-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .bm-dot.green { background: var(--green); }
+        .bm-dot.blue { background: var(--blue); }
+
+        .bm-txt {
+            font-size: 11.5px;
+            color: var(--silver);
+        }
+
+        .bm-val {
+            font-size: 11.5px;
+            font-family: var(--fm);
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* QUICK ACTIONS */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .actions-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .act-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--r-sm);
+            padding: 12px 6px;
+            cursor: pointer;
+            transition: var(--ease);
+            text-align: center;
+        }
+
+        .act-btn:hover {
+            background: rgba(37,99,235,0.1);
+            border-color: rgba(37,99,235,0.35);
+            transform: translateY(-2px);
+        }
+
+        .act-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .act-lbl {
+            font-size: 10.5px;
+            font-weight: 500;
+            color: var(--silv-l);
+        }
+
+        /* TRANSACTIONS */
+        .txn-list { display: flex; flex-direction: column; }
+
+        .txn-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 8px;
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .txn-item:hover { background: rgba(255,255,255,0.04); }
+
+        .txn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+            background: rgba(37,99,235,0.1);
+        }
+
+        .txn-info { flex: 1; min-width: 0; }
+
+        .txn-name {
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .txn-meta {
+            font-size: 10.5px;
+            color: var(--silver);
+            margin-top: 1px;
+        }
+
+        .txn-right { text-align: right; flex-shrink: 0; }
+
+        .txn-amt {
+            font-family: var(--fm);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .txn-amt.cr { color: var(--green); }
+
+        .txn-status {
+            font-size: 10px;
+            margin-top: 2px;
+            color: var(--gold);
+        }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s;
+        }
+
+        @media (min-width: 600px) {
+            .modal-overlay { align-items: center; }
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--ink2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px 20px 0 0;
+            padding: 24px 20px 32px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: translateY(40px);
+            transition: transform 0.28s cubic-bezier(0.34,1.2,0.64,1);
+        }
+
+        @media (min-width: 600px) {
+            .modal {
+                border-radius: 20px;
+                transform: translateY(20px) scale(0.97);
+            }
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .modal-title {
+            font-family: var(--fd);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.07);
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--ease);
+            font-size: 18px;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.12);
+            color: var(--white);
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--silver);
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 10px;
+            padding: 11px 13px;
+            color: var(--white);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color var(--ease);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--blue);
+        }
+
+        .field input::placeholder {
+            color: rgba(148,163,184,0.5);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: var(--blue);
+            border: none;
+            border-radius: 11px;
+            color: var(--white);
+            font-family: var(--fd);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--ease);
+            letter-spacing: 0.2px;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-l);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 11px;
+            color: var(--white);
+            font-family: var(--fd);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blue);
+            background: rgba(37,99,235,0.1);
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 16px 0;
+        }
+
+        /* BANK PAYMENT MODAL */
+        .bank-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .bank-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            background: var(--ink3);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--ease);
+            color: var(--white);
+        }
+
+        .bank-option:hover {
+            border-color: var(--blue);
+            background: rgba(37,99,235,0.1);
+        }
+
+        .bank-option.selected {
+            border-color: var(--blue);
+            background: rgba(37,99,235,0.2);
+        }
+
+        .bank-icon {
+            font-size: 28px;
+        }
+
+        .bank-name {
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .payment-step {
+            display: none;
+        }
+
+        .payment-step.active {
+            display: block;
+            animation: fadeUp 0.3s ease-out;
+        }
+
+        .summary-card {
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .amount-val {
+            color: var(--white);
+            font-weight: 600;
+            font-family: var(--fm);
+        }
+
+        .settlement-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            font-size: 11px;
+            color: var(--silver);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(245,158,11,0.15);
+            color: var(--gold);
+        }
+
+        .status-success {
+            background: rgba(16,185,129,0.15);
+            color: var(--green);
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            bottom: calc(var(--nav-h) + 12px);
+            right: 16px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+            pointer-events: all;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            background: rgba(37,99,235,0.2);
+        }
+
+        .toast-text {
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .processing-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            animation: bounce 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% { opacity: 0.3; }
+            40% { opacity: 1; }
+        }
+
+        /* LINKED ACCOUNTS */
+        .account-item {
+            background: var(--ink3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .account-info {
+            flex: 1;
+        }
+
+        .account-bank {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .account-number {
+            font-size: 11px;
+            color: var(--silver);
+            margin-top: 4px;
+            font-family: var(--fm);
+        }
+
+        .account-select {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .account-select.checked {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="splash-logo-wrap">
+            <div class="splash-logo-img">💳</div>
+        </div>
+        <h1 class="splash-name">Qeqe</h1>
+        <p class="splash-tagline">African Payment Hub</p>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app">
+        <!-- TOP HEADER -->
+        <div class="top-header">
+            <div class="header-logo">Q</div>
+            <div class="header-greeting">
+                <h1 id="greetingName">Welcome back!</h1>
+                <p id="greetingSubtext">Ready to receive payments</p>
+            </div>
+            <div class="header-actions">
+                <button class="hdr-btn" title="Notifications">🔔</button>
+                <button class="hdr-btn" onclick="openSettings()" title="Settings">⚙️</button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="page-body">
+            <!-- BALANCE CARD -->
+            <div class="section">
+                <div class="balance-card">
+                    <div class="bal-label">Total Balance</div>
+                    <div class="bal-amount">
+                        <span class="bal-sym">₦</span>
+                        <span id="totalBalance">125,450</span>
+                    </div>
+                    <div class="bal-meta">
+                        <div class="bm-item">
+                            <div class="bm-dot green"></div>
+                            <span class="bm-txt">Received Today</span>
+                            <span class="bm-val">+₦5,200</span>
+                        </div>
+                        <div class="bm-item">
+                            <div class="bm-dot blue"></div>
+                            <span class="bm-txt">This Month</span>
+                            <span class="bm-val">+₦34,600</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="section">
+                <div class="actions-grid">
+                    <button class="act-btn" onclick="openBankPayment()" title="Link Bank">
+                        <div class="act-icon">🏦</div>
+                        <span class="act-lbl">Link Bank</span>
+                    </button>
+                    <button class="act-btn" onclick="openReceiveModal()" title="Receive">
+                        <div class="act-icon">📥</div>
+                        <span class="act-lbl">Receive</span>
+                    </button>
+                    <button class="act-btn" title="Send">
+                        <div class="act-icon">📤</div>
+                        <span class="act-lbl">Send</span>
+                    </button>
+                    <button class="act-btn" title="Withdraw">
+                        <div class="act-icon">💰</div>
+                        <span class="act-lbl">Withdraw</span>
+                    </button>
+                    <button class="act-btn" title="Invoice">
+                        <div class="act-icon">📄</div>
+                        <span class="act-lbl">Invoice</span>
+                    </button>
+                    <button class="act-btn" title="More">
+                        <div class="act-icon">⋯</div>
+                        <span class="act-lbl">More</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LINKED ACCOUNTS -->
+            <div class="section">
+                <div class="card">
+                    <div class="section-hdr">
+                        <div class="card-title">Linked Bank Accounts</div>
+                        <button class="act-btn" onclick="openBankPayment()" style="width: 24px; height: 24px; padding: 0;">
+                            <span style="font-size: 14px;">+</span>
+                        </button>
+                    </div>
+                    <div id="linkedAccountsList">
+                        <div class="account-item">
+                            <div class="account-info">
+                                <div class="account-bank">🏦 Zenith Bank</div>
+                                <div class="account-number">****7890</div>
+                            </div>
+                            <div class="status-badge status-success">Active</div>
+                        </div>
+                        <div class="account-item">
+                            <div class="account-info">
+                                <div class="account-bank">🏢 UBA</div>
+                                <div class="account-number">****5432</div>
+                            </div>
+                            <div class="status-badge status-success">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="section">
+                <div class="card">
+                    <div class="card-title" style="margin-bottom: 16px;">Recent Transactions</div>
+                    <div class="txn-list">
+                        <div class="txn-item">
+                            <div class="txn-icon">📥</div>
+                            <div class="txn-info">
+                                <div class="txn-name">Payment from Acme Corp</div>
+                                <div class="txn-meta">Today at 2:30 PM</div>
+                            </div>
+                            <div class="txn-right">
+                                <div class="txn-amt cr">+₦50,000</div>
+                                <div class="txn-status">Completed</div>
+                            </div>
+                        </div>
+                        <div class="txn-item">
+                            <div class="txn-icon">📤</div>
+                            <div class="txn-info">
+                                <div class="txn-name">Transfer to John Doe</div>
+                                <div class="txn-meta">Yesterday at 11:15 AM</div>
+                            </div>
+                            <div class="txn-right">
+                                <div class="txn-amt">-₦25,000</div>
+                                <div class="txn-status">Completed</div>
+                            </div>
+                        </div>
+                        <div class="txn-item">
+                            <div class="txn-icon">💼</div>
+                            <div class="txn-info">
+                                <div class="txn-name">Invoice Settlement</div>
+                                <div class="txn-meta">2 days ago</div>
+                            </div>
+                            <div class="txn-right">
+                                <div class="txn-amt cr">+₦75,450</div>
+                                <div class="txn-status">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav">
+            <button class="bnav-btn active" onclick="showTab('home')">
+                <span>🏠</span>
+                <span>Home</span>
+            </button>
+            <button class="bnav-btn" onclick="showTab('payments')">
+                <span>💳</span>
+                <span>Payments</span>
+            </button>
+            <button class="bnav-center" onclick="openBankPayment()" title="Add Payment">
+                <span>+</span>
+            </button>
+            <button class="bnav-btn" onclick="showTab('accounts')">
+                <span>👤</span>
+                <span>Accounts</span>
+            </button>
+            <button class="bnav-btn" onclick="showTab('support')">
+                <span>❓</span>
+                <span>Help</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- BANK PAYMENT MODAL -->
+    <div id="bankPaymentModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-hdr">
+                <h2 class="modal-title" id="bankModalTitle">💳 Link Bank Account</h2>
+                <button class="modal-close" onclick="closeBankPayment()">✕</button>
+            </div>
+
+            <!-- STEP 1: BANK SELECTION -->
+            <div id="bankSelectionStep" class="payment-step active">
+                <p style="color: var(--silver); margin-bottom: 16px; font-size: 13px;">
+                    Select your bank to link your account
+                </p>
+                <div class="bank-grid">
+                    <button class="bank-option" data-bank="zenith" onclick="selectBank(this)">
+                        <span class="bank-icon">🏦</span>
+                        <span class="bank-name">Zenith Bank</span>
+                    </button>
+                    <button class="bank-option" data-bank="uba" onclick="selectBank(this)">
+                        <span class="bank-icon">🏢</span>
+                        <span class="bank-name">UBA</span>
+                    </button>
+                    <button class="bank-option" data-bank="keystone" onclick="selectBank(this)">
+                        <span class="bank-icon">🔑</span>
+                        <span class="bank-name">Keystone</span>
+                    </button>
+                    <button class="bank-option" data-bank="gtbank" onclick="selectBank(this)">
+                        <span class="bank-icon">✓</span>
+                        <span class="bank-name">GT Bank</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: ACCOUNT VERIFICATION -->
+            <div id="accountVerificationStep" class="payment-step">
+                <p style="color: var(--silver); margin-bottom: 16px; font-size: 13px;">
+                    Verify your account details
+                </p>
+                <div class="field">
+                    <label>Account Number (10 digits)</label>
+                    <input type="text" id="accountNumber" placeholder="e.g., 1234567890" maxlength="10" inputmode="numeric">
+                </div>
+                <div class="field">
+                    <label>BVN (11 digits)</label>
+                    <input type="password" id="bvn" placeholder="Your BVN" maxlength="11" inputmode="numeric">
+                </div>
+                <div class="field" style="display:flex; gap:8px; align-items:center; margin-bottom: 0;">
+                    <input type="checkbox" id="saveAccount" checked style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="saveAccount" style="margin:0; cursor: pointer; font-size: 12px;">
+                        Save this account for future transactions
+                    </label>
+                </div>
+                <div class="divider"></div>
+                <button class="btn-primary" onclick="verifyAccount()">Verify Account</button>
+                <button class="btn-secondary" onclick="bankSelectionStep()" style="margin-top: 8px;">Back</button>
+            </div>
+
+            <!-- STEP 3: VERIFICATION PROCESSING -->
+            <div id="processingStep" class="payment-step">
+                <div style="text-align:center;">
+                    <div class="processing-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <p style="font-weight: 600; font-size: 14px; color: var(--white);">
+                        Verifying your account...
+                    </p>
+                    <p style="font-size: 12px; color: var(--silver); margin-top: 8px;">
+                        This may take a few seconds
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 4: SUCCESS -->
+            <div id="successStep" class="payment-step">
+                <div style="text-align:center;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
+                    <p style="font-weight: 700; font-size: 16px; color: var(--white); margin-bottom: 8px;">
+                        Account Linked Successfully!
+                    </p>
+                    <p style="font-size: 12px; color: var(--silver); margin-bottom: 24px;">
+                        Your bank account is now ready to receive payments
+                    </p>
+                    <div id="successDetails" style="background: var(--ink3); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: left; font-size: 12px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--silver);">Bank:</span>
+                            <span id="successBank" style="font-weight: 600;"></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--silver);">Account:</span>
+                            <span id="successAccount" style="font-weight: 600; font-family: var(--fm);"></span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="closeBankPayment()">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECEIVE MODAL -->
+    <div id="receiveModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-hdr">
+                <h2 class="modal-title">📥 Receive Payment</h2>
+                <button class="modal-close" onclick="closeReceiveModal()">✕</button>
+            </div>
+            <p style="color: var(--silver); margin-bottom: 16px; font-size: 13px;">
+                Share your payment details with customers
+            </p>
+            <div class="field">
+                <label>Amount (Optional)</label>
+                <input type="number" placeholder="Enter amount in NGN" min="0">
+            </div>
+            <div class="field">
+                <label>Description</label>
+                <input type="text" placeholder="What is this payment for?">
+            </div>
+            <div class="summary-card">
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+                    <p style="font-size: 12px; color: var(--silver);">Your unique payment code will be generated</p>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="generatePaymentCode()">Generate Payment Code</button>
+            <button class="btn-secondary" onclick="closeReceiveModal()" style="margin-top: 8px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ============================================================
+        // QEQE NIGERIAN BANK PAYMENT GATEWAY
+        // ============================================================
+
+        class NigerianBankGateway {
+            constructor() {
+                this.banks = {
+                    zenith: { code: '057', name: 'Zenith Bank' },
+                    uba: { code: '033', name: 'United Bank for Africa' },
+                    keystone: { code: '082', name: 'Keystone Bank' },
+                    gtbank: { code: '058', name: 'Guaranty Trust Bank' }
+                };
+                this.linkedAccounts = this.loadLinkedAccounts();
+                this.transactions = [];
+                this.selectedBank = null;
+            }
+
+            selectBank(bankCode) {
+                this.selectedBank = bankCode;
+                return this.banks[bankCode];
+            }
+
+            async verifyAccount(accountNumber, bvn) {
+                // Validate formats
+                if (!/^\d{10}$/.test(accountNumber)) {
+                    throw new Error('Account number must be 10 digits');
+                }
+                if (!/^\d{11}$/.test(bvn)) {
+                    throw new Error('BVN must be 11 digits');
+                }
+
+                // Simulate API verification
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve({
+                            success: true,
+                            accountName: 'Verified User',
+                            accountNumber: this.maskNumber(accountNumber),
+                            bvn: this.maskBVN(bvn)
+                        });
+                    }, 2000);
+                });
+            }
+
+            linkAccount(accountNumber, bvn) {
+                const bank = this.banks[this.selectedBank];
+                const account = {
+                    id: `acc_${Date.now()}`,
+                    bankCode: this.selectedBank,
+                    bankName: bank.name,
+                    accountNumber: this.maskNumber(accountNumber),
+                    bvn: this.maskBVN(bvn),
+                    linkedAt: new Date().toISOString(),
+                    status: 'active'
+                };
+
+                this.linkedAccounts.push(account);
+                this.saveLinkedAccounts();
+                return account;
+            }
+
+            maskNumber(num) {
+                return '*'.repeat(6) + num.slice(-4);
+            }
+
+            maskBVN(bvn) {
+                return '*'.repeat(8) + bvn.slice(-3);
+            }
+
+            saveLinkedAccounts() {
+                localStorage.setItem('qeqe_linked_accounts', JSON.stringify(this.linkedAccounts));
+            }
+
+            loadLinkedAccounts() {
+                try {
+                    return JSON.parse(localStorage.getItem('qeqe_linked_accounts') || '[]');
+                } catch {
+                    return [];
+                }
+            }
+        }
+
+        const gateway = new NigerianBankGateway();
+
+        // ============================================================
+        // UI FUNCTIONS
+        // ============================================================
+
+        let currentStep = 'bankSelection';
+        let selectedBankData = null;
+
+        function hideSplash() {
+            const splash = document.getElementById('splash-screen');
+            splash.classList.add('fade-out');
+            setTimeout(() => {
+                splash.style.display = 'none';
+                document.getElementById('app').classList.add('show');
+            }, 500);
+        }
+
+        function openBankPayment() {
+            currentStep = 'bankSelection';
+            showPaymentStep('bankSelectionStep');
+            document.getElementById('bankPaymentModal').classList.add('open');
+        }
+
+        function closeBankPayment() {
+            document.getElementById('bankPaymentModal').classList.remove('open');
+        }
+
+        function selectBank(element) {
+            document.querySelectorAll('.bank-option').forEach(btn =>
+                btn.classList.remove('selected')
+            );
+            element.classList.add('selected');
+            const bankCode = element.dataset.bank;
+            selectedBankData = gateway.selectBank(bankCode);
+            
+            setTimeout(() => {
+                showPaymentStep('accountVerificationStep');
+            }, 300);
+        }
+
+        function bankSelectionStep() {
+            showPaymentStep('bankSelectionStep');
+            document.querySelectorAll('.bank-option').forEach(btn =>
+                btn.classList.remove('selected')
+            );
+        }
+
+        async function verifyAccount() {
+            const accountNumber = document.getElementById('accountNumber').value;
+            const bvn = document.getElementById('bvn').value;
+
+            if (!accountNumber || !bvn) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            showPaymentStep('processingStep');
+
+            try {
+                const result = await gateway.verifyAccount(accountNumber, bvn);
+
+                if (result.success) {
+                    const linkedAccount = gateway.linkAccount(accountNumber, bvn);
+
+                    document.getElementById('successBank').textContent = selectedBankData.name;
+                    document.getElementById('successAccount').textContent = linkedAccount.accountNumber;
+
+                    setTimeout(() => {
+                        showPaymentStep('successStep');
+                        showToast('Bank account linked successfully! 🎉', 'success');
+                    }, 2000);
+                }
+            } catch (error) {
+                showToast('Verification failed: ' + error.message, 'error');
+                bankSelectionStep();
+            }
+        }
+
+        function showPaymentStep(stepId) {
+            document.querySelectorAll('.payment-step').forEach(step =>
+                step.classList.remove('active')
+            );
+            document.getElementById(stepId).classList.add('active');
+        }
+
+        function openReceiveModal() {
+            document.getElementById('receiveModal').classList.add('open');
+        }
+
+        function closeReceiveModal() {
+            document.getElementById('receiveModal').classList.remove('open');
+        }
+
+        function generatePaymentCode() {
+            const code = 'QQ' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            showToast('Payment code: ' + code, 'success');
+        }
+
+        function showTab(tab) {
+            showToast('Navigating to ' + tab, 'info');
+        }
+
+        function openSettings() {
+            showToast('Settings coming soon', 'info');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+
+            const icons = {
+                success: '✅',
+                error: '❌',
+                info: 'ℹ️'
+            };
+
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type]}</div>
+                <div class="toast-text">${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                hideSplash();
+            }, 2000);
+        });
+
+        // Update greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+            document.getElementById('greetingName').textContent = greeting + '! 👋';
+        }
+
+        updateGreeting();
+
+        // Initialize linked accounts display
+        function displayLinkedAccounts() {
+            const accountsList = document.getElementById('linkedAccountsList');
+            const accounts = gateway.linkedAccounts;
+
+            if (accounts.length === 0) {
+                accountsList.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: var(--silver);">
+                        <p style="font-size: 12px;">No linked accounts yet</p>
+                        <button class="btn-secondary" onclick="openBankPayment()" style="margin-top: 10px; width: auto; padding: 8px 14px; font-size: 12px;">
+                            Link Your First Bank Account
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            accountsList.innerHTML = accounts.map(acc => `
+                <div class="account-item">
+                    <div class="account-info">
+                        <div class="account-bank">${acc.bankName}</div>
+                        <div class="account-number">${acc.accountNumber}</div>
+                    </div>
+                    <div class="status-badge status-success">Active</div>
+                </div>
+            `).join('');
+        }
+
+        displayLinkedAccounts();
+    </script>
+</body>
+</html>
